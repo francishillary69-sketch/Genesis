@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render, get_object_or_404
 
 from Genesisapp.models import *
 
@@ -17,11 +17,11 @@ def home(request):
             subjects=request.POST['subject'],
             message=request.POST['message']
         )
-        mycontact.save()
+        mycontact.save() 
         return render(request, 'index.html')
     
     else:
-        return render(request, 'index.html')
+        return render(request, 'index.html')        
 
 def portfolio(request):
     return render(request, 'portfolio-details.html')
@@ -35,3 +35,21 @@ def starter(request):
 def show(request):
    all = Contact.objects.all()
    return render(request, 'show.html', {'all': all})
+
+def delete(request, id):
+    mycontact = Contact.objects.get(id=id)
+    mycontact.delete()
+    return redirect('/show')
+
+def edit(request, id):
+    editappointment = get_object_or_404(Contact, id=id)
+    if request.method == 'POST':
+        editappointment.name = request.POST.get('name')
+        editappointment.email = request.POST.get('email')
+        editappointment.subjects = request.POST.get('subject')
+        editappointment.message = request.POST.get('message')
+        editappointment.save()
+        return redirect('/show')
+    
+    else:
+        return render(request, 'edit.html', {'editappointment': editappointment})
