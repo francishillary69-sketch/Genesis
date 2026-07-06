@@ -1,0 +1,155 @@
+:root {
+  --page-bg: #f4f8ff;
+  --card-bg: #ffffff;
+  --panel-bg: #eef6ff;
+  --border: #dfe8f5;
+  --text: #263047;
+  --muted: #6e7c98;
+  --accent: #47b2e4;
+  --accent-soft: rgba(71, 178, 228, 0.12);
+  --danger: #e05858;
+}
+
+body.edit-page {
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: "Open Sans", system-ui, sans-serif;
+  padding: 30px;
+}
+
+.edit-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.edit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 26px;
+  padding: 26px 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(38, 48, 71, 0.08);
+}
+
+.edit-header h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 2vw, 2.4rem);
+  color: #173252;
+}
+
+.edit-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.97rem;
+  max-width: 560px;
+}
+
+.edit-card,
+.message-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 24px;
+}
+
+.edit-card label {
+  display: block;
+  margin-bottom: 10px;
+  color: #37517e;
+  font-weight: 600;
+}
+
+.edit-card .form-control,
+.edit-card textarea {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.edit-card .form-control:focus,
+.edit-card textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(71, 178, 228, 0.16);
+}
+
+.edit-card textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.edit-card .form-row {
+  display: grid;
+  gap: 18px;
+}
+
+.edit-card .form-row.double {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.edit-card button {
+  margin-top: 10px;
+  padding: 14px 30px;
+  color: var(--contrast-color);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.edit-card button:hover {
+  transform: translateY(-1px);
+  background: #3692c3;
+}
+
+.message-panel {
+  background: var(--panel-bg);
+  border-color: rgba(71, 178, 228, 0.35);
+}
+
+.message-panel h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: #173252;
+}
+
+.message-panel p {
+  margin: 0.85rem 0 0;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.message-panel .message-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.message-panel .message-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .edit-card .form-row.double {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
